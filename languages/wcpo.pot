@@ -1,0 +1,614 @@
+# Copyright (C) 2026 Digital Architect
+# This file is distributed under the same license as the WooCommerce Product Options plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WooCommerce Product Options 1.2.2\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: wcpo\n"
+
+#: wc-product-options.php:92
+#, php-format
+msgid "%s options found"
+msgstr ""
+
+#: wc-product-options.php:106
+#, php-format
+msgid "%s pcs"
+msgstr ""
+
+#: includes/class-elementor-widget.php:739
+msgid "+ and − icon color"
+msgstr ""
+
+#: includes/class-elementor-widget.php:132
+msgid "A global attribute slug such as pa_color, or a custom product attribute name such as size."
+msgstr ""
+
+#: includes/class-purchase.php:116
+msgid "A previous request is still being processed."
+msgstr ""
+
+#: includes/class-elementor-widget.php:224 includes/class-renderer.php:79
+msgid "Add to cart"
+msgstr ""
+
+#: includes/class-elementor-widget.php:204
+msgid "Add to cart button"
+msgstr ""
+
+#: wc-product-options.php:100
+msgid "Adding…"
+msgstr ""
+
+#: includes/class-elementor-widget.php:276
+msgid "After the product and selected quantity are added to the cart, the customer is sent to this allowed on-site URL. Empty = checkout."
+msgstr ""
+
+#: wc-product-options.php:109
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: includes/class-elementor-widget.php:132
+msgid "Attribute name"
+msgstr ""
+
+#: includes/class-elementor-widget.php:362
+msgid "Attribute titles"
+msgstr ""
+
+#: includes/class-elementor-widget.php:90
+msgid "Attributes"
+msgstr ""
+
+#: includes/class-attribute-display.php:15
+msgid "Auto"
+msgstr ""
+
+#: wc-product-options.php:99
+msgid "Availability check failed. Select an option again."
+msgstr ""
+
+#: includes/class-elementor-widget.php:307 includes/class-elementor-widget.php:323 includes/class-elementor-widget.php:490 includes/class-elementor-widget.php:520 includes/class-elementor-widget.php:559 includes/class-elementor-widget.php:670 includes/class-elementor-widget.php:852 includes/class-elementor-widget.php:890 includes/class-elementor-widget.php:939
+msgid "Background"
+msgstr ""
+
+#: includes/class-elementor-widget.php:304
+msgid "Bar offset from bottom (px)"
+msgstr ""
+
+#: includes/class-elementor-widget.php:529 includes/class-elementor-widget.php:568 includes/class-elementor-widget.php:899
+msgid "Border color"
+msgstr ""
+
+#: includes/class-elementor-widget.php:350 includes/class-elementor-widget.php:467 includes/class-elementor-widget.php:696 includes/class-elementor-widget.php:797 includes/class-elementor-widget.php:974
+msgid "Border radius"
+msgstr ""
+
+#: includes/class-elementor-widget.php:748
+msgid "Button hover background"
+msgstr ""
+
+#: includes/class-elementor-widget.php:233
+msgid "Button icon"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1007
+msgid "Button layout"
+msgstr ""
+
+#: includes/class-elementor-widget.php:222 includes/class-elementor-widget.php:265
+msgid "Button text"
+msgstr ""
+
+#: includes/class-renderer.php:467
+msgid "Buy product"
+msgstr ""
+
+#: wc-product-options.php:107
+msgid "Calculating…"
+msgstr ""
+
+#: wc-product-options.php:108
+msgid "Calculation failed"
+msgstr ""
+
+#: includes/class-elementor-widget.php:770
+msgid "Cart button"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1030
+msgid "Center"
+msgstr ""
+
+#: wc-product-options.php:98
+msgid "Checking option availability…"
+msgstr ""
+
+#: includes/class-renderer.php:133
+msgid "Choose an option"
+msgstr ""
+
+#: includes/class-renderer.php:165
+msgid "Clear selections"
+msgstr ""
+
+#: includes/class-attribute-display.php:15 includes/class-elementor-widget.php:378 includes/class-term-fields.php:63 includes/class-term-fields.php:89
+msgid "Color"
+msgstr ""
+
+#: includes/class-term-fields.php:65 includes/class-term-fields.php:92
+msgid "Color code for this term; used by the \"Color\" display type."
+msgstr ""
+
+#: includes/class-elementor-widget.php:582
+msgid "Color swatch"
+msgstr ""
+
+#: includes/class-elementor-widget.php:69
+msgid "Current product (product template)"
+msgstr ""
+
+#: includes/class-elementor-widget.php:134
+msgid "Custom attribute display"
+msgstr ""
+
+#: includes/class-renderer.php:407
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/class-elementor-widget.php:159
+msgid "Default quantity"
+msgstr ""
+
+#: includes/class-attribute-display.php:27 includes/class-attribute-display.php:33
+msgid "Display in Product Options widget"
+msgstr ""
+
+#: includes/class-elementor-widget.php:133
+msgid "Display type"
+msgstr ""
+
+#: wc-product-options.php (header)
+msgid "Displays WooCommerce variable product attributes (color, number, icon, image and SVG) with a quantity selector, add to cart button, quick buy and a dedicated Elementor widget with full style controls."
+msgstr ""
+
+#: includes/class-attribute-display.php:15
+msgid "Dropdown"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1031
+msgid "End"
+msgstr ""
+
+#: includes/class-elementor-widget.php:65
+msgid "Grouped and external products are shown with the standard WooCommerce form; the component settings of this widget apply to simple and variable products."
+msgstr ""
+
+#: includes/class-elementor-widget.php:446 includes/class-elementor-widget.php:706 includes/class-elementor-widget.php:807 includes/class-elementor-widget.php:994
+msgid "Height"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1025
+msgid "Horizontal alignment"
+msgstr ""
+
+#: includes/class-elementor-widget.php:545 includes/class-elementor-widget.php:876
+msgid "Hover"
+msgstr ""
+
+#: includes/class-elementor-widget.php:957
+msgid "Hover background"
+msgstr ""
+
+#: includes/class-elementor-widget.php:948
+msgid "Hover text color"
+msgstr ""
+
+#: includes/class-attribute-display.php:24
+msgid "How this attribute is displayed in the Product Options widget; the widget setting takes priority over this value."
+msgstr ""
+
+#: includes/class-attribute-display.php:15 includes/class-term-fields.php:75 includes/class-term-fields.php:110
+msgid "Icon"
+msgstr ""
+
+#: includes/class-term-fields.php:57
+#, php-format
+msgid "Icon class (e.g. %s); used by the \"Icon\" display type."
+msgstr ""
+
+#: includes/class-elementor-widget.php:640 includes/class-elementor-widget.php:828
+msgid "Icon size"
+msgstr ""
+
+#: includes/class-elementor-widget.php:818
+msgid "Icon spacing"
+msgstr ""
+
+#: includes/class-attribute-display.php:15 includes/class-term-fields.php:67 includes/class-term-fields.php:96
+msgid "Image"
+msgstr ""
+
+#: includes/class-elementor-widget.php:619
+msgid "Image / SVG size"
+msgstr ""
+
+#: includes/class-elementor-widget.php:611
+msgid "Image and icon"
+msgstr ""
+
+#: includes/class-elementor-widget.php:630
+msgid "Image border radius"
+msgstr ""
+
+#: includes/class-renderer.php:409
+msgid "Increase quantity"
+msgstr ""
+
+#: includes/class-purchase.php:108
+msgid "Invalid request ID."
+msgstr ""
+
+#: includes/class-renderer.php:463
+msgid "Item total"
+msgstr ""
+
+#: includes/class-elementor-widget.php:181
+msgid "Maximum (0 = unlimited)"
+msgstr ""
+
+#: includes/class-elementor-widget.php:170
+msgid "Minimum"
+msgstr ""
+
+#: includes/class-elementor-widget.php:435 includes/class-elementor-widget.php:717
+msgid "Minimum width"
+msgstr ""
+
+#: includes/class-elementor-widget.php:310
+msgid "Mobile bar background"
+msgstr ""
+
+#: includes/class-elementor-widget.php:99 includes/class-elementor-widget.php:111 includes/class-elementor-widget.php:124 includes/class-elementor-widget.php:150 includes/class-elementor-widget.php:213 includes/class-elementor-widget.php:256 includes/class-elementor-widget.php:290
+msgid "No"
+msgstr ""
+
+#: wc-product-options.php:93
+msgid "No options found"
+msgstr ""
+
+#: includes/class-renderer.php:24
+msgid "No product found to display. Select a product in the widget settings."
+msgstr ""
+
+#: wc-product-options.php:110
+msgid "No purchase response was received. Try again to check the same request."
+msgstr ""
+
+#: includes/class-elementor-widget.php:476 includes/class-elementor-widget.php:838
+msgid "Normal"
+msgstr ""
+
+#: wc-product-options.php:95
+msgid "Not available with the current selection"
+msgstr ""
+
+#: includes/class-attribute-display.php:15
+msgid "Number button"
+msgstr ""
+
+#: includes/class-elementor-widget.php:728
+msgid "Number width"
+msgstr ""
+
+#: includes/class-elementor-widget.php:287
+msgid "Open in new tab"
+msgstr ""
+
+#: includes/class-elementor-widget.php:409
+msgid "Options"
+msgstr ""
+
+#: includes/class-elementor-widget.php:135
+msgid "Options shown before \"Show more\""
+msgstr ""
+
+#: includes/class-elementor-widget.php:425
+msgid "Options spacing"
+msgstr ""
+
+#: wc-product-options.php:94
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-elementor-widget.php:332 includes/class-elementor-widget.php:457 includes/class-elementor-widget.php:787 includes/class-elementor-widget.php:984
+msgid "Padding"
+msgstr ""
+
+#: includes/class-purchase.php:93
+msgid "Please select valid attributes and quantity first."
+msgstr ""
+
+#: wc-product-options.php:50
+msgid "Plugin activation failed"
+msgstr ""
+
+#: includes/class-elementor-widget.php:304
+msgid "Prevents overlap with a sticky bar from the theme."
+msgstr ""
+
+#: includes/class-elementor-widget.php:58 includes/class-elementor-widget.php:78
+msgid "Product"
+msgstr ""
+
+#: wc-product-options.php:128
+msgid "Product Options"
+msgstr ""
+
+#: includes/class-elementor-widget.php:22
+msgid "Product Options (WooCommerce)"
+msgstr ""
+
+#: includes/class-purchase.php:131
+msgid "Product added to cart."
+msgstr ""
+
+#: includes/class-elementor-widget.php:64
+msgid "Product source"
+msgstr ""
+
+#: includes/class-elementor-widget.php:306 includes/class-renderer.php:463
+msgid "Purchase summary"
+msgstr ""
+
+#: includes/class-renderer.php:408
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-elementor-widget.php:141 includes/class-elementor-widget.php:653
+msgid "Quantity selector"
+msgstr ""
+
+#: includes/class-elementor-widget.php:247 includes/class-elementor-widget.php:267 includes/class-renderer.php:85
+msgid "Quick buy"
+msgstr ""
+
+#: includes/class-elementor-widget.php:913
+msgid "Quick buy button"
+msgstr ""
+
+#: includes/class-elementor-widget.php:275
+msgid "Redirect after quick buy"
+msgstr ""
+
+#: includes/class-term-fields.php:139
+msgid "Remove"
+msgstr ""
+
+#: includes/class-renderer.php:463
+msgid "Retry price calculation"
+msgstr ""
+
+#: includes/class-term-fields.php:71 includes/class-term-fields.php:103
+msgid "SVG file"
+msgstr ""
+
+#: includes/class-term-fields.php:73 includes/class-term-fields.php:106
+msgid "SVG file for this term; used by the \"SVG file\" display type."
+msgstr ""
+
+#: includes/class-elementor-widget.php:47 includes/class-product-search.php:13
+msgid "Search by product name or ID"
+msgstr ""
+
+#: includes/class-renderer.php:150
+#, php-format
+msgid "Search in %s"
+msgstr ""
+
+#: includes/class-renderer.php:150
+msgid "Search options…"
+msgstr ""
+
+#: wc-product-options.php:101
+msgid "Select attributes and quantity"
+msgstr ""
+
+#: includes/class-term-fields.php:48 includes/class-term-fields.php:138
+msgid "Select file"
+msgstr ""
+
+#: includes/class-elementor-widget.php:70
+msgid "Select product"
+msgstr ""
+
+#: wc-product-options.php:103 includes/class-renderer.php:463
+msgid "Select the attributes"
+msgstr ""
+
+#: includes/class-elementor-widget.php:506
+msgid "Selected"
+msgstr ""
+
+#: wc-product-options.php:104
+msgid "Selected product"
+msgstr ""
+
+#: includes/class-renderer.php:463
+msgid "Shipping and cart discounts are calculated at checkout."
+msgstr ""
+
+#: includes/class-elementor-widget.php:210
+msgid "Show add to cart button"
+msgstr ""
+
+#: includes/class-elementor-widget.php:108
+msgid "Show attribute title"
+msgstr ""
+
+#: includes/class-elementor-widget.php:96
+msgid "Show attributes"
+msgstr ""
+
+#: wc-product-options.php:89
+msgid "Show less"
+msgstr ""
+
+#: includes/class-elementor-widget.php:302
+msgid "Show live purchase summary"
+msgstr ""
+
+#: wc-product-options.php:90 includes/class-renderer.php:159
+msgid "Show more"
+msgstr ""
+
+#: includes/class-elementor-widget.php:147
+msgid "Show quantity selector"
+msgstr ""
+
+#: includes/class-elementor-widget.php:253
+msgid "Show quick buy button"
+msgstr ""
+
+#: includes/class-elementor-widget.php:121
+msgid "Show text on options"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1032
+msgid "Space between"
+msgstr ""
+
+#: includes/class-elementor-widget.php:397
+msgid "Spacing between attributes"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1015
+msgid "Spacing between elements"
+msgstr ""
+
+#: includes/class-elementor-widget.php:1029
+msgid "Start"
+msgstr ""
+
+#: includes/class-elementor-widget.php:192
+msgid "Step"
+msgstr ""
+
+#: includes/class-elementor-widget.php:303
+msgid "Sticky purchase bar on mobile"
+msgstr ""
+
+#: includes/class-elementor-widget.php:301
+msgid "Summary and purchase bar"
+msgstr ""
+
+#: includes/class-elementor-widget.php:590
+msgid "Swatch size"
+msgstr ""
+
+#: includes/class-elementor-widget.php:757
+msgid "Symbol size"
+msgstr ""
+
+#: includes/class-attribute-display.php:15
+msgid "Text button"
+msgstr ""
+
+#: includes/class-elementor-widget.php:308 includes/class-elementor-widget.php:481 includes/class-elementor-widget.php:511 includes/class-elementor-widget.php:550 includes/class-elementor-widget.php:679 includes/class-elementor-widget.php:843 includes/class-elementor-widget.php:881 includes/class-elementor-widget.php:930
+msgid "Text color"
+msgstr ""
+
+#: includes/class-svg-uploads.php:30
+msgid "The SVG file could not be sanitized."
+msgstr ""
+
+#: includes/class-svg-uploads.php:52
+msgid "The SVG file is invalid or contains unsupported content."
+msgstr ""
+
+#: includes/class-svg-uploads.php:40
+msgid "The SVG file must be readable and no larger than 1 MB."
+msgstr ""
+
+#: includes/class-purchase.php:127
+msgid "The product could not be added to the cart."
+msgstr ""
+
+#: includes/class-purchase.php:135
+msgid "The purchase failed; please review the items below."
+msgstr ""
+
+#: includes/class-purchase.php:50
+msgid "The purchase form data is invalid. Please refresh the page."
+msgstr ""
+
+#: includes/class-purchase.php:106
+msgid "The purchase form has expired or is invalid. Please refresh the page."
+msgstr ""
+
+#: includes/class-purchase.php:124
+msgid "The selected attributes or quantity are invalid."
+msgstr ""
+
+#: includes/class-purchase.php:42
+msgid "The selected quantity does not match the allowed minimum, maximum or step."
+msgstr ""
+
+#: includes/class-term-fields.php:69 includes/class-term-fields.php:99
+msgid "Thumbnail for this term; used by the \"Image\" display type."
+msgstr ""
+
+#: includes/class-elementor-widget.php:387
+msgid "Title to options spacing"
+msgstr ""
+
+#: wc-product-options.php:200
+msgid "To use the Product Options widget, install and activate Elementor."
+msgstr ""
+
+#: includes/class-elementor-widget.php:1041
+msgid "Top spacing"
+msgstr ""
+
+#: includes/class-renderer.php:463
+msgid "Unit price"
+msgstr ""
+
+#: includes/class-term-fields.php:49
+msgid "Use this file"
+msgstr ""
+
+#: wc-product-options.php:102
+msgid "View product"
+msgstr ""
+
+#: includes/class-elementor-widget.php:315
+msgid "Widget container"
+msgstr ""
+
+#: wc-product-options.php (header)
+msgid "WooCommerce Product Options (Elementor)"
+msgstr ""
+
+#: wc-product-options.php:193
+msgid "WooCommerce Product Options requires WooCommerce and has been deactivated. Install and activate WooCommerce, then activate this plugin again."
+msgstr ""
+
+#: wc-product-options.php:49
+msgid "WooCommerce Product Options requires WooCommerce. Install and activate WooCommerce first, then activate this plugin."
+msgstr ""
+
+#: includes/class-elementor-widget.php:98 includes/class-elementor-widget.php:110 includes/class-elementor-widget.php:123 includes/class-elementor-widget.php:149 includes/class-elementor-widget.php:212 includes/class-elementor-widget.php:255 includes/class-elementor-widget.php:289
+msgid "Yes"
+msgstr ""
+
+#: includes/class-svg-uploads.php:23
+msgid "You are not allowed to upload SVG files."
+msgstr ""
+
+#: wc-product-options.php:97
+msgctxt "option reason separator"
+msgid "; "
+msgstr ""

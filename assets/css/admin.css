@@ -1,0 +1,25 @@
+.wcpo-term-field .wcpo-media-field {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0;
+}
+
+.wcpo-media-preview img {
+	display: block;
+	max-width: 56px;
+	max-height: 56px;
+	padding: 4px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.wcpo-term-field .wp-picker-container {
+	display: inline-block;
+}
+
+.wcpo-term-field code {
+	font-size: 12px;
+}

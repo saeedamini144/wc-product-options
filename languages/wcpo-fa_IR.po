@@ -1,0 +1,616 @@
+# Copyright (C) 2026 Digital Architect
+# This file is distributed under the same license as the WooCommerce Product Options plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WooCommerce Product Options 1.2.2\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: wcpo\n"
+
+#: wc-product-options.php:92
+#, php-format
+msgid "%s options found"
+msgstr "%s گزینه پیدا شد"
+
+#: wc-product-options.php:106
+#, php-format
+msgid "%s pcs"
+msgstr "%s عدد"
+
+#: includes/class-elementor-widget.php:739
+msgid "+ and − icon color"
+msgstr "رنگ آیکن‌های + و −"
+
+#: includes/class-elementor-widget.php:132
+msgid "A global attribute slug such as pa_color, or a custom product attribute name such as size."
+msgstr "نامک ویژگی عمومی مانند pa_color یا نام ویژگی اختصاصی محصول مانند size."
+
+#: includes/class-purchase.php:116
+msgid "A previous request is still being processed."
+msgstr "درخواست قبلی هنوز در حال پردازش است."
+
+#: includes/class-elementor-widget.php:224 includes/class-renderer.php:79
+msgid "Add to cart"
+msgstr "افزودن به سبد خرید"
+
+#: includes/class-elementor-widget.php:204
+msgid "Add to cart button"
+msgstr "دکمه افزودن به سبد خرید"
+
+#: wc-product-options.php:100
+msgid "Adding…"
+msgstr "در حال افزودن…"
+
+#: includes/class-elementor-widget.php:276
+msgid "After the product and selected quantity are added to the cart, the customer is sent to this allowed on-site URL. Empty = checkout."
+msgstr "پس از افزودن محصول و تعداد انتخاب‌شده به سبد، به این نشانی مجاز در سایت منتقل می‌شود. خالی = تسویه‌حساب."
+
+#: wc-product-options.php:109
+msgid "An error occurred. Please try again."
+msgstr "خطایی رخ داد. دوباره تلاش کنید."
+
+#: includes/class-elementor-widget.php:132
+msgid "Attribute name"
+msgstr "نام ویژگی"
+
+#: includes/class-elementor-widget.php:362
+msgid "Attribute titles"
+msgstr "عنوان ویژگی‌ها"
+
+#: includes/class-elementor-widget.php:90
+msgid "Attributes"
+msgstr "ویژگی‌ها"
+
+#: includes/class-attribute-display.php:15
+msgid "Auto"
+msgstr "خودکار"
+
+#: wc-product-options.php:99
+msgid "Availability check failed. Select an option again."
+msgstr "بررسی موجودی انجام نشد. دوباره یک گزینه انتخاب کنید."
+
+#: includes/class-elementor-widget.php:307 includes/class-elementor-widget.php:323 includes/class-elementor-widget.php:490 includes/class-elementor-widget.php:520 includes/class-elementor-widget.php:559 includes/class-elementor-widget.php:670 includes/class-elementor-widget.php:852 includes/class-elementor-widget.php:890 includes/class-elementor-widget.php:939
+msgid "Background"
+msgstr "پس‌زمینه"
+
+#: includes/class-elementor-widget.php:304
+msgid "Bar offset from bottom (px)"
+msgstr "فاصله نوار از پایین (پیکسل)"
+
+#: includes/class-elementor-widget.php:529 includes/class-elementor-widget.php:568 includes/class-elementor-widget.php:899
+msgid "Border color"
+msgstr "رنگ حاشیه"
+
+#: includes/class-elementor-widget.php:350 includes/class-elementor-widget.php:467 includes/class-elementor-widget.php:696 includes/class-elementor-widget.php:797 includes/class-elementor-widget.php:974
+msgid "Border radius"
+msgstr "گردی گوشه‌ها"
+
+#: includes/class-elementor-widget.php:748
+msgid "Button hover background"
+msgstr "پس‌زمینه هاور دکمه‌ها"
+
+#: includes/class-elementor-widget.php:233
+msgid "Button icon"
+msgstr "آیکن دکمه"
+
+#: includes/class-elementor-widget.php:1007
+msgid "Button layout"
+msgstr "چیدمان دکمه‌ها"
+
+#: includes/class-elementor-widget.php:222 includes/class-elementor-widget.php:265
+msgid "Button text"
+msgstr "متن دکمه"
+
+#: includes/class-renderer.php:467
+msgid "Buy product"
+msgstr "خرید محصول"
+
+#: wc-product-options.php:107
+msgid "Calculating…"
+msgstr "در حال محاسبه…"
+
+#: wc-product-options.php:108
+msgid "Calculation failed"
+msgstr "محاسبه انجام نشد"
+
+#: includes/class-elementor-widget.php:770
+msgid "Cart button"
+msgstr "دکمه سبد خرید"
+
+#: includes/class-elementor-widget.php:1030
+msgid "Center"
+msgstr "وسط"
+
+#: wc-product-options.php:98
+msgid "Checking option availability…"
+msgstr "در حال بررسی موجودی گزینه‌ها…"
+
+#: includes/class-renderer.php:133
+msgid "Choose an option"
+msgstr "انتخاب کنید"
+
+#: includes/class-renderer.php:165
+msgid "Clear selections"
+msgstr "پاک‌کردن انتخاب‌ها"
+
+#: includes/class-attribute-display.php:15 includes/class-elementor-widget.php:378 includes/class-term-fields.php:63 includes/class-term-fields.php:89
+msgid "Color"
+msgstr "رنگ"
+
+#: includes/class-term-fields.php:65 includes/class-term-fields.php:92
+msgid "Color code for this term; used by the \"Color\" display type."
+msgstr "کد رنگ این مقدار؛ برای نوع نمایش «رنگ» استفاده می‌شود."
+
+#: includes/class-elementor-widget.php:582
+msgid "Color swatch"
+msgstr "نمایش رنگ"
+
+#: includes/class-elementor-widget.php:69
+msgid "Current product (product template)"
+msgstr "محصول جاری (قالب محصول)"
+
+#: includes/class-elementor-widget.php:134
+msgid "Custom attribute display"
+msgstr "نمایش دلخواه ویژگی‌ها"
+
+#: includes/class-renderer.php:407
+msgid "Decrease quantity"
+msgstr "کاهش تعداد"
+
+#: includes/class-elementor-widget.php:159
+msgid "Default quantity"
+msgstr "تعداد پیش‌فرض"
+
+#: includes/class-attribute-display.php:27 includes/class-attribute-display.php:33
+msgid "Display in Product Options widget"
+msgstr "نمایش در ویجت ویژگی‌های محصول"
+
+#: includes/class-elementor-widget.php:133
+msgid "Display type"
+msgstr "نوع نمایش"
+
+#: wc-product-options.php (header)
+msgid "Displays WooCommerce variable product attributes (color, number, icon, image and SVG) with a quantity selector, add to cart button, quick buy and a dedicated Elementor widget with full style controls."
+msgstr "نمایش ویژگی‌های محصولات متغیر ووکامرس (رنگ، عدد، آیکن، تصویر و SVG) همراه با انتخاب تعداد، دکمه افزودن به سبد خرید، خرید سریع و ویجت اختصاصی المنتور با تنظیمات کامل استایل."
+
+#: includes/class-attribute-display.php:15
+msgid "Dropdown"
+msgstr "فهرست کشویی"
+
+#: includes/class-elementor-widget.php:1031
+msgid "End"
+msgstr "پایان"
+
+#: includes/class-elementor-widget.php:65
+msgid "Grouped and external products are shown with the standard WooCommerce form; the component settings of this widget apply to simple and variable products."
+msgstr "محصولات گروهی و خارجی با فرم استاندارد ووکامرس نمایش داده می‌شوند؛ تنظیمات اجزای این ویجت برای محصولات ساده و متغیر است."
+
+#: includes/class-elementor-widget.php:446 includes/class-elementor-widget.php:706 includes/class-elementor-widget.php:807 includes/class-elementor-widget.php:994
+msgid "Height"
+msgstr "ارتفاع"
+
+#: includes/class-elementor-widget.php:1025
+msgid "Horizontal alignment"
+msgstr "تراز افقی"
+
+#: includes/class-elementor-widget.php:545 includes/class-elementor-widget.php:876
+msgid "Hover"
+msgstr "هاور"
+
+#: includes/class-elementor-widget.php:957
+msgid "Hover background"
+msgstr "پس‌زمینه هاور"
+
+#: includes/class-elementor-widget.php:948
+msgid "Hover text color"
+msgstr "رنگ متن هاور"
+
+#: includes/class-attribute-display.php:24
+msgid "How this attribute is displayed in the Product Options widget; the widget setting takes priority over this value."
+msgstr "نوع نمایش این ویژگی در ویجت ویژگی‌های محصول؛ تنظیم ویجت بر این مقدار اولویت دارد."
+
+#: includes/class-attribute-display.php:15 includes/class-term-fields.php:75 includes/class-term-fields.php:110
+msgid "Icon"
+msgstr "آیکن"
+
+#: includes/class-term-fields.php:57
+#, php-format
+msgid "Icon class (e.g. %s); used by the \"Icon\" display type."
+msgstr "کلاس آیکن (مثلاً %s)؛ برای نوع نمایش «آیکن»."
+
+#: includes/class-elementor-widget.php:640 includes/class-elementor-widget.php:828
+msgid "Icon size"
+msgstr "اندازه آیکن"
+
+#: includes/class-elementor-widget.php:818
+msgid "Icon spacing"
+msgstr "فاصله آیکن و متن"
+
+#: includes/class-attribute-display.php:15 includes/class-term-fields.php:67 includes/class-term-fields.php:96
+msgid "Image"
+msgstr "تصویر"
+
+#: includes/class-elementor-widget.php:619
+msgid "Image / SVG size"
+msgstr "اندازه تصویر / SVG"
+
+#: includes/class-elementor-widget.php:611
+msgid "Image and icon"
+msgstr "تصویر و آیکن"
+
+#: includes/class-elementor-widget.php:630
+msgid "Image border radius"
+msgstr "گردی تصویر"
+
+#: includes/class-renderer.php:409
+msgid "Increase quantity"
+msgstr "افزایش تعداد"
+
+#: includes/class-purchase.php:108
+msgid "Invalid request ID."
+msgstr "شناسه درخواست معتبر نیست."
+
+#: includes/class-renderer.php:463
+msgid "Item total"
+msgstr "جمع کالا"
+
+#: includes/class-elementor-widget.php:181
+msgid "Maximum (0 = unlimited)"
+msgstr "حداکثر (۰ = بدون محدودیت)"
+
+#: includes/class-elementor-widget.php:170
+msgid "Minimum"
+msgstr "حداقل"
+
+#: includes/class-elementor-widget.php:435 includes/class-elementor-widget.php:717
+msgid "Minimum width"
+msgstr "حداقل عرض"
+
+#: includes/class-elementor-widget.php:310
+msgid "Mobile bar background"
+msgstr "پس‌زمینه نوار موبایل"
+
+#: includes/class-elementor-widget.php:99 includes/class-elementor-widget.php:111 includes/class-elementor-widget.php:124 includes/class-elementor-widget.php:150 includes/class-elementor-widget.php:213 includes/class-elementor-widget.php:256 includes/class-elementor-widget.php:290
+msgid "No"
+msgstr "خیر"
+
+#: wc-product-options.php:93
+msgid "No options found"
+msgstr "گزینه‌ای پیدا نشد"
+
+#: includes/class-renderer.php:24
+msgid "No product found to display. Select a product in the widget settings."
+msgstr "محصولی برای نمایش پیدا نشد. در تنظیمات ویجت یک محصول انتخاب کنید."
+
+#: wc-product-options.php:110
+msgid "No purchase response was received. Try again to check the same request."
+msgstr "پاسخ خرید دریافت نشد. برای بررسی همان درخواست، دوباره تلاش کنید."
+
+#: includes/class-elementor-widget.php:476 includes/class-elementor-widget.php:838
+msgid "Normal"
+msgstr "عادی"
+
+#: wc-product-options.php:95
+msgid "Not available with the current selection"
+msgstr "ناسازگار با انتخاب فعلی"
+
+#: includes/class-attribute-display.php:15
+msgid "Number button"
+msgstr "دکمه عددی"
+
+#: includes/class-elementor-widget.php:728
+msgid "Number width"
+msgstr "عرض عدد"
+
+#: includes/class-elementor-widget.php:287
+msgid "Open in new tab"
+msgstr "باز شدن در تب جدید"
+
+#: includes/class-elementor-widget.php:409
+msgid "Options"
+msgstr "گزینه‌ها"
+
+#: includes/class-elementor-widget.php:135
+msgid "Options shown before \"Show more\""
+msgstr "تعداد گزینه پیش از «نمایش بیشتر»"
+
+#: includes/class-elementor-widget.php:425
+msgid "Options spacing"
+msgstr "فاصله گزینه‌ها"
+
+#: wc-product-options.php:94
+msgid "Out of stock"
+msgstr "ناموجود"
+
+#: includes/class-elementor-widget.php:332 includes/class-elementor-widget.php:457 includes/class-elementor-widget.php:787 includes/class-elementor-widget.php:984
+msgid "Padding"
+msgstr "فاصله داخلی"
+
+#: includes/class-purchase.php:93
+msgid "Please select valid attributes and quantity first."
+msgstr "ابتدا ویژگی‌ها و تعداد معتبر را انتخاب کنید."
+
+#: wc-product-options.php:50
+msgid "Plugin activation failed"
+msgstr "فعال‌سازی افزونه انجام نشد"
+
+#: includes/class-elementor-widget.php:304
+msgid "Prevents overlap with a sticky bar from the theme."
+msgstr "برای جلوگیری از هم‌پوشانی با نوار ثابت قالب."
+
+#: includes/class-elementor-widget.php:58 includes/class-elementor-widget.php:78
+msgid "Product"
+msgstr "محصول"
+
+#: wc-product-options.php:128
+msgid "Product Options"
+msgstr "ویژگی‌های محصول"
+
+#: includes/class-elementor-widget.php:22
+msgid "Product Options (WooCommerce)"
+msgstr "ویژگی‌های محصول (ووکامرس)"
+
+#: includes/class-purchase.php:131
+msgid "Product added to cart."
+msgstr "محصول به سبد خرید اضافه شد."
+
+#: includes/class-elementor-widget.php:64
+msgid "Product source"
+msgstr "منبع محصول"
+
+#: includes/class-elementor-widget.php:306 includes/class-renderer.php:463
+msgid "Purchase summary"
+msgstr "خلاصه خرید"
+
+#: includes/class-renderer.php:408
+msgid "Quantity"
+msgstr "تعداد"
+
+#: includes/class-elementor-widget.php:141 includes/class-elementor-widget.php:653
+msgid "Quantity selector"
+msgstr "انتخاب تعداد"
+
+#: includes/class-elementor-widget.php:247 includes/class-elementor-widget.php:267 includes/class-renderer.php:85
+msgid "Quick buy"
+msgstr "خرید سریع"
+
+#: includes/class-elementor-widget.php:913
+msgid "Quick buy button"
+msgstr "دکمه خرید سریع"
+
+#: includes/class-elementor-widget.php:275
+msgid "Redirect after quick buy"
+msgstr "مقصد پس از خرید سریع"
+
+#: includes/class-term-fields.php:139
+msgid "Remove"
+msgstr "حذف"
+
+#: includes/class-renderer.php:463
+msgid "Retry price calculation"
+msgstr "تلاش دوباره برای محاسبه قیمت"
+
+#: includes/class-term-fields.php:71 includes/class-term-fields.php:103
+msgid "SVG file"
+msgstr "فایل SVG"
+
+#: includes/class-term-fields.php:73 includes/class-term-fields.php:106
+msgid "SVG file for this term; used by the \"SVG file\" display type."
+msgstr "فایل SVG این مقدار؛ برای نوع نمایش «فایل SVG»."
+
+#: includes/class-elementor-widget.php:47 includes/class-product-search.php:13
+msgid "Search by product name or ID"
+msgstr "نام یا شناسه محصول را جست‌وجو کنید"
+
+#: includes/class-renderer.php:150
+#, php-format
+msgid "Search in %s"
+msgstr "جست‌وجو در %s"
+
+#: includes/class-renderer.php:150
+msgid "Search options…"
+msgstr "جست‌وجوی گزینه‌ها…"
+
+#: wc-product-options.php:101
+msgid "Select attributes and quantity"
+msgstr "انتخاب ویژگی‌ها و تعداد"
+
+#: includes/class-term-fields.php:48 includes/class-term-fields.php:138
+msgid "Select file"
+msgstr "انتخاب فایل"
+
+#: includes/class-elementor-widget.php:70
+msgid "Select product"
+msgstr "انتخاب محصول"
+
+#: wc-product-options.php:103 includes/class-renderer.php:463
+msgid "Select the attributes"
+msgstr "ویژگی‌ها را انتخاب کنید"
+
+#: includes/class-elementor-widget.php:506
+msgid "Selected"
+msgstr "انتخاب‌شده"
+
+#: wc-product-options.php:104
+msgid "Selected product"
+msgstr "محصول انتخاب‌شده"
+
+#: includes/class-renderer.php:463
+msgid "Shipping and cart discounts are calculated at checkout."
+msgstr "هزینه ارسال و تخفیف‌های سبد در تسویه‌حساب محاسبه می‌شوند."
+
+#: includes/class-elementor-widget.php:210
+msgid "Show add to cart button"
+msgstr "نمایش دکمه سبد خرید"
+
+#: includes/class-elementor-widget.php:108
+msgid "Show attribute title"
+msgstr "نمایش عنوان ویژگی"
+
+#: includes/class-elementor-widget.php:96
+msgid "Show attributes"
+msgstr "نمایش ویژگی‌ها"
+
+#: wc-product-options.php:89
+msgid "Show less"
+msgstr "نمایش کمتر"
+
+#: includes/class-elementor-widget.php:302
+msgid "Show live purchase summary"
+msgstr "نمایش خلاصه زنده خرید"
+
+#: wc-product-options.php:90 includes/class-renderer.php:159
+msgid "Show more"
+msgstr "نمایش بیشتر"
+
+#: includes/class-elementor-widget.php:147
+msgid "Show quantity selector"
+msgstr "نمایش انتخاب تعداد"
+
+#: includes/class-elementor-widget.php:253
+msgid "Show quick buy button"
+msgstr "نمایش دکمه خرید سریع"
+
+#: includes/class-elementor-widget.php:121
+msgid "Show text on options"
+msgstr "نمایش متن روی گزینه‌ها"
+
+#: includes/class-elementor-widget.php:1032
+msgid "Space between"
+msgstr "فضای بین"
+
+#: includes/class-elementor-widget.php:397
+msgid "Spacing between attributes"
+msgstr "فاصله بین ویژگی‌ها"
+
+#: includes/class-elementor-widget.php:1015
+msgid "Spacing between elements"
+msgstr "فاصله بین اجزا"
+
+#: includes/class-elementor-widget.php:1029
+msgid "Start"
+msgstr "شروع"
+
+#: includes/class-elementor-widget.php:192
+msgid "Step"
+msgstr "گام افزایش"
+
+#: includes/class-elementor-widget.php:303
+msgid "Sticky purchase bar on mobile"
+msgstr "نوار خرید ثابت در موبایل"
+
+#: includes/class-elementor-widget.php:301
+msgid "Summary and purchase bar"
+msgstr "خلاصه و نوار خرید"
+
+#: includes/class-elementor-widget.php:590
+msgid "Swatch size"
+msgstr "اندازه دایره رنگ"
+
+#: includes/class-elementor-widget.php:757
+msgid "Symbol size"
+msgstr "اندازه علامت‌ها"
+
+#: includes/class-attribute-display.php:15
+msgid "Text button"
+msgstr "دکمه متنی"
+
+#: includes/class-elementor-widget.php:308 includes/class-elementor-widget.php:481 includes/class-elementor-widget.php:511 includes/class-elementor-widget.php:550 includes/class-elementor-widget.php:679 includes/class-elementor-widget.php:843 includes/class-elementor-widget.php:881 includes/class-elementor-widget.php:930
+msgid "Text color"
+msgstr "رنگ متن"
+
+#: includes/class-svg-uploads.php:30
+msgid "The SVG file could not be sanitized."
+msgstr "پاک‌سازی فایل SVG انجام نشد."
+
+#: includes/class-svg-uploads.php:52
+msgid "The SVG file is invalid or contains unsupported content."
+msgstr "فایل SVG نامعتبر است یا محتوای پشتیبانی‌نشده دارد."
+
+#: includes/class-svg-uploads.php:40
+msgid "The SVG file must be readable and no larger than 1 MB."
+msgstr "فایل SVG باید خواندنی و حداکثر یک مگابایت باشد."
+
+#: includes/class-purchase.php:127
+msgid "The product could not be added to the cart."
+msgstr "افزودن محصول به سبد انجام نشد."
+
+#: includes/class-purchase.php:135
+msgid "The purchase failed; please review the items below."
+msgstr "خرید انجام نشد؛ موارد زیر را بررسی کنید."
+
+#: includes/class-purchase.php:50
+msgid "The purchase form data is invalid. Please refresh the page."
+msgstr "اطلاعات فرم خرید معتبر نیست. صفحه را تازه‌سازی کنید."
+
+#: includes/class-purchase.php:106
+msgid "The purchase form has expired or is invalid. Please refresh the page."
+msgstr "فرم خرید منقضی یا نامعتبر است. صفحه را تازه‌سازی کنید."
+
+#: includes/class-purchase.php:124
+msgid "The selected attributes or quantity are invalid."
+msgstr "ویژگی‌ها یا تعداد انتخاب‌شده معتبر نیست."
+
+#: includes/class-purchase.php:42
+msgid "The selected quantity does not match the allowed minimum, maximum or step."
+msgstr "تعداد انتخاب‌شده با حداقل، حداکثر یا گام مجاز خرید سازگار نیست."
+
+#: includes/class-term-fields.php:69 includes/class-term-fields.php:99
+msgid "Thumbnail for this term; used by the \"Image\" display type."
+msgstr "تصویر کوچک این مقدار؛ برای نوع نمایش «تصویر»."
+
+#: includes/class-elementor-widget.php:387
+msgid "Title to options spacing"
+msgstr "فاصله عنوان و گزینه‌ها"
+
+#: wc-product-options.php:200
+msgid "To use the Product Options widget, install and activate Elementor."
+msgstr "برای استفاده از ویجت «ویژگی‌های محصول»، افزونه المنتور را نصب و فعال کنید."
+
+#: includes/class-elementor-widget.php:1041
+msgid "Top spacing"
+msgstr "فاصله از بالا"
+
+#: includes/class-renderer.php:463
+msgid "Unit price"
+msgstr "قیمت واحد"
+
+#: includes/class-term-fields.php:49
+msgid "Use this file"
+msgstr "استفاده از این فایل"
+
+#: wc-product-options.php:102
+msgid "View product"
+msgstr "مشاهده محصول"
+
+#: includes/class-elementor-widget.php:315
+msgid "Widget container"
+msgstr "ظرف ویجت"
+
+#: wc-product-options.php (header)
+msgid "WooCommerce Product Options (Elementor)"
+msgstr "ویژگی‌های محصول ووکامرس (Elementor)"
+
+#: wc-product-options.php:193
+msgid "WooCommerce Product Options requires WooCommerce and has been deactivated. Install and activate WooCommerce, then activate this plugin again."
+msgstr "افزونه «ویژگی‌های محصول ووکامرس» به ووکامرس نیاز دارد و غیرفعال شد. ووکامرس را نصب و فعال کنید، سپس این افزونه را دوباره فعال کنید."
+
+#: wc-product-options.php:49
+msgid "WooCommerce Product Options requires WooCommerce. Install and activate WooCommerce first, then activate this plugin."
+msgstr "افزونه «ویژگی‌های محصول ووکامرس» به ووکامرس نیاز دارد. ابتدا ووکامرس را نصب و فعال کنید، سپس این افزونه را فعال کنید."
+
+#: includes/class-elementor-widget.php:98 includes/class-elementor-widget.php:110 includes/class-elementor-widget.php:123 includes/class-elementor-widget.php:149 includes/class-elementor-widget.php:212 includes/class-elementor-widget.php:255 includes/class-elementor-widget.php:289
+msgid "Yes"
+msgstr "بله"
+
+#: includes/class-svg-uploads.php:23
+msgid "You are not allowed to upload SVG files."
+msgstr "اجازه بارگذاری SVG را ندارید."
+
+#: wc-product-options.php:97
+msgctxt "option reason separator"
+msgid "; "
+msgstr "؛ "
