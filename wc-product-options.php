@@ -55,6 +55,22 @@ function wcpo_activate() {
 register_activation_hook( __FILE__, 'wcpo_activate' );
 
 /**
+ * Declare compatibility with WooCommerce features. Without this, WooCommerce lists the
+ * plugin as incompatible. The plugin never reads or writes orders (HPOS), adds items with
+ * WC()->cart and fires added_to_cart (Cart & Checkout blocks, Mini-Cart block), and adds
+ * no fields to the product edit screen (product block editor).
+ */
+function wcpo_declare_wc_compatibility() {
+	if ( ! class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		return;
+	}
+	foreach ( array( 'custom_order_tables', 'cart_checkout_blocks', 'product_block_editor' ) as $feature ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( $feature, __FILE__, true );
+	}
+}
+add_action( 'before_woocommerce_init', 'wcpo_declare_wc_compatibility' );
+
+/**
  * Load translations. English is the source language; languages/ ships Persian (fa_IR),
  * so every other site language shows English.
  */
