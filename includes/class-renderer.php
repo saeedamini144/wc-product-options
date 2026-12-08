@@ -30,8 +30,9 @@ class Renderer {
 
 		wp_enqueue_style( 'wcpo-frontend' );
 		wp_enqueue_script( 'wcpo-frontend' );
+		// wc-add-to-cart applies the fragments our purchase response returns. wc-cart-fragments
+		// is left to the theme: it costs every new visitor an extra request.
 		wp_enqueue_script( 'wc-add-to-cart' );
-		wp_enqueue_script( 'wc-cart-fragments' );
 
 		if ( $product->is_type( 'variable' ) ) {
 			wp_enqueue_script( 'wc-add-to-cart-variation' );
@@ -119,10 +120,19 @@ class Renderer {
 		$inline = count( $product->get_children() ) <= apply_filters( 'woocommerce_ajax_variation_threshold', 30, $product );
 		$variations = $inline ? $product->get_available_variations() : false;
 
+		// Availability for the initial selection, rendered into the markup so buttons do not
+		// change state (layout shift) after load and large products skip the first AJAX check.
+		$chosen = array();
+		foreach ( $groups as $group ) {
+			$chosen[ $group['name'] ] = $group['selected'];
+		}
+		$initial = Variation_Availability::options( $product, $chosen, true, $inline ? Variation_Availability::rows( (array) $variations ) : null );
+		$initial_attr = $inline ? '' : ' data-wcpo-initial-availability="' . esc_attr( wp_json_encode( array( 'selected' => (object) $chosen, 'available' => (object) $initial['available'], 'matching' => (object) $initial['matching'] ) ) ) . '"';
+
 		ob_start();
 		?>
 		<div class="wcpo-widget wcpo-product-options" data-wcpo="1" data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
-			<form class="variations_form cart wcpo-form" action="<?php echo esc_url( apply_filters( 'woocommerce_add_to_cart_form_action', $product->get_permalink() ) ); ?>" method="post" rel="noopener" enctype="multipart/form-data" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" data-product_variations="<?php echo esc_attr( wp_json_encode( $variations ) ); ?>" data-wcpo-availability-url="<?php echo $inline ? '' : esc_url( \WC_AJAX::get_endpoint( 'wcpo_available_options' ) ); ?>" <?php echo self::form_data(); ?>>
+			<form class="variations_form cart wcpo-form" action="<?php echo esc_url( apply_filters( 'woocommerce_add_to_cart_form_action', $product->get_permalink() ) ); ?>" method="post" rel="noopener" enctype="multipart/form-data" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" data-product_variations="<?php echo esc_attr( wp_json_encode( $variations ) ); ?>" data-wcpo-availability-url="<?php echo $inline ? '' : esc_url( \WC_AJAX::get_endpoint( 'wcpo_available_options' ) ); ?>"<?php echo $initial_attr; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?> <?php echo self::form_data(); ?>>
 				<?php echo self::common_fields( $product, $settings ); ?>
 
 				<div class="wcpo-native-selects variations">
@@ -150,9 +160,14 @@ class Renderer {
 								<?php if ( count( $group['items'] ) > $limit ) : ?><input type="search" class="wcpo-option-search" placeholder="<?php esc_attr_e( 'Search options…', 'wcpo' ); ?>" aria-label="<?php /* translators: %s: attribute name. */ echo esc_attr( sprintf( __( 'Search in %s', 'wcpo' ), $group['label'] ) ); ?>"><?php endif; ?>
 								<div class="wcpo-options" role="group" aria-label="<?php echo esc_attr( $group['label'] ); ?>">
 									<?php
+									$position = 0;
+									$collapse = count( $group['items'] ) > $limit;
 									foreach ( $group['items'] as $item ) {
 										$is_active = ( '' !== $group['selected'] && (string) $group['selected'] === (string) $item['value'] );
-										echo self::option_button( $item, $group['type'], $is_active, $settings );
+										$state     = self::option_state( $initial, $group['name'], $item['value'] );
+										// Same rule as filterGroup() in wcpo.js: collapse options past the limit.
+										$state['hidden'] = $collapse && ++$position > $limit && ! $is_active;
+										echo self::option_button( $item, $group['type'], $is_active, $settings, $state );
 									}
 									?>
 								</div>
@@ -167,7 +182,7 @@ class Renderer {
 				<span class="wcpo-option-status" role="status"></span>
 				<?php echo self::actions( $product, $settings, true ); ?>
 			</form>
-			<?php echo self::sticky( $settings ); ?>
+			<?php echo self::sticky( $settings, $product ); ?>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -198,14 +213,54 @@ class Renderer {
 					</div>
 				</div>
 			</form>
-			<?php echo self::sticky( $settings ); ?>
+			<?php echo self::sticky( $settings, $product ); ?>
 		</div>
 		<?php
 		return ob_get_clean();
 	}
 
+	/**
+	 * Load terms, term meta, swatch attachments and display options in a few queries
+	 * instead of several per attribute value.
+	 */
+	private static function prime_caches( $product ) {
+		$term_ids = array();
+		$options  = array();
+		foreach ( $product->get_attributes() as $attribute ) {
+			if ( ! $attribute->get_variation() || ! $attribute->is_taxonomy() ) {
+				continue;
+			}
+			$term_ids = array_merge( $term_ids, array_map( 'intval', $attribute->get_options() ) );
+			$id       = wc_attribute_taxonomy_id_by_name( $attribute->get_taxonomy() );
+			if ( $id ) {
+				$options[] = 'wcpo_attribute_display_' . $id;
+			}
+		}
+		if ( $options && function_exists( 'wp_prime_option_caches' ) ) {
+			wp_prime_option_caches( $options );
+		}
+		$term_ids = array_values( array_unique( array_filter( $term_ids ) ) );
+		if ( ! $term_ids ) {
+			return;
+		}
+		_prime_term_caches( $term_ids, true );
+		$attachment_ids = array();
+		foreach ( $term_ids as $term_id ) {
+			foreach ( array( 'wcpo_image', 'wcpo_svg' ) as $key ) {
+				$attachment_id = (int) get_term_meta( $term_id, $key, true );
+				if ( $attachment_id ) {
+					$attachment_ids[] = $attachment_id;
+				}
+			}
+		}
+		if ( $attachment_ids ) {
+			_prime_post_caches( array_unique( $attachment_ids ), false, true );
+		}
+	}
+
 	private static function get_attribute_groups( $product, $settings ) {
 		$groups = array();
+		self::prime_caches( $product );
 
 		foreach ( $product->get_attributes() as $attribute ) {
 			if ( ! $attribute->get_variation() ) {
@@ -320,7 +375,21 @@ class Renderer {
 		return 'text';
 	}
 
-	private static function option_button( $item, $type, $is_active, $settings ) {
+	/** Whether an option can be chosen and why not, matching syncButtons() in wcpo.js. */
+	private static function option_state( $initial, $name, $value ) {
+		$value = (string) $value;
+		if ( ! isset( $initial['available'][ $name ] ) ) {
+			return array( 'allowed' => true, 'reason' => '' );
+		}
+		if ( in_array( $value, $initial['available'][ $name ], true ) ) {
+			return array( 'allowed' => true, 'reason' => '' );
+		}
+		$matches = isset( $initial['matching'][ $name ] ) && in_array( $value, $initial['matching'][ $name ], true );
+		return array( 'allowed' => false, 'reason' => $matches ? __( 'Out of stock', 'wcpo' ) : __( 'Not available with the current selection', 'wcpo' ) );
+	}
+
+	private static function option_button( $item, $type, $is_active, $settings, array $state = array() ) {
+		$state = wp_parse_args( $state, array( 'allowed' => true, 'reason' => '', 'hidden' => false ) );
 		$visual = '';
 
 		switch ( $type ) {
@@ -340,7 +409,7 @@ class Renderer {
 				break;
 			case 'icon':
 				if ( $item['icon'] && preg_match( '/^[a-zA-Z0-9 _\-]+$/', $item['icon'] ) ) {
-					self::enqueue_icon_styles();
+					self::enqueue_icon_style( $item['icon'] );
 					$visual = '<span class="wcpo-option-icon"><i class="' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></i></span>';
 				}
 				break;
@@ -348,7 +417,11 @@ class Renderer {
 
 		$text = ( 'yes' === $settings['show_option_text'] || '' === $visual ) ? '<span class="wcpo-option-label">' . esc_html( $item['label'] ) . '</span>' : '';
 
-		return '<button type="button" class="wcpo-option wcpo-option--' . esc_attr( $type ) . ( $is_active ? ' is-active' : '' ) . '" data-value="' . esc_attr( $item['value'] ) . '" data-label="' . esc_attr( $item['label'] ) . '" aria-pressed="' . ( $is_active ? 'true' : 'false' ) . '" aria-label="' . esc_attr( $item['label'] ) . '"><span class="wcpo-option-content">' . $text . $visual . '</span><span class="wcpo-option-reason"></span></button>';
+		$reason  = (string) $state['reason'];
+		$classes = 'wcpo-option wcpo-option--' . $type . ( $is_active ? ' is-active' : '' ) . ( $state['allowed'] ? '' : ' is-disabled' );
+		$aria    = $item['label'] . ( '' !== $reason ? _x( '; ', 'option reason separator', 'wcpo' ) . $reason : '' );
+
+		return '<button type="button" class="' . esc_attr( $classes ) . '" data-value="' . esc_attr( $item['value'] ) . '" data-label="' . esc_attr( $item['label'] ) . '" aria-pressed="' . ( $is_active ? 'true' : 'false' ) . '" aria-disabled="' . ( $state['allowed'] ? 'false' : 'true' ) . '" aria-label="' . esc_attr( $aria ) . '" title="' . esc_attr( '' !== $reason ? $reason : $item['label'] ) . '"' . ( $state['allowed'] ? '' : ' disabled' ) . ( $state['hidden'] ? ' hidden' : '' ) . '><span class="wcpo-option-content">' . $text . $visual . '</span><span class="wcpo-option-reason">' . esc_html( $reason ) . '</span></button>';
 	}
 
 	private static function actions( $product, $settings, $variable ) {
@@ -415,8 +488,8 @@ class Renderer {
 	private static function cart_button( $product, $settings ) {
 		$icon = '';
 
+		// Elementor loads the font for its own icon controls (or renders inline SVG), so no extra styles here.
 		if ( ! empty( $settings['cart_icon']['value'] ) && class_exists( '\Elementor\Icons_Manager' ) ) {
-			self::enqueue_icon_styles();
 			ob_start();
 			\Elementor\Icons_Manager::render_icon( $settings['cart_icon'], array( 'aria-hidden' => 'true' ) );
 			$icon = '<span class="wcpo-cart-icon">' . ob_get_clean() . '</span>';
@@ -426,11 +499,33 @@ class Renderer {
 		return '<button type="submit" class="single_add_to_cart_button wcpo-cart-btn">' . $icon . '<span class="wcpo-cart-text">' . esc_html( $text ) . '</span></button>';
 	}
 
-	private static function enqueue_icon_styles() {
-		foreach ( array( 'elementor-icons-fa-solid', 'elementor-icons', 'font-awesome' ) as $handle ) {
-			if ( wp_style_is( $handle, 'registered' ) ) {
-				wp_enqueue_style( $handle );
+	/** Load only the icon library an attribute term's icon class belongs to. */
+	private static function enqueue_icon_style( $class ) {
+		$classes = preg_split( '/\s+/', trim( $class ) );
+		$map     = array(
+			'fas'      => 'elementor-icons-fa-solid',
+			'fa-solid' => 'elementor-icons-fa-solid',
+			'far'      => 'elementor-icons-fa-regular',
+			'fa-regular' => 'elementor-icons-fa-regular',
+			'fab'      => 'elementor-icons-fa-brands',
+			'fa-brands' => 'elementor-icons-fa-brands',
+		);
+		$handle = '';
+		foreach ( $classes as $name ) {
+			if ( isset( $map[ $name ] ) ) {
+				$handle = $map[ $name ];
+				break;
 			}
+			if ( 0 === strpos( $name, 'eicon-' ) ) {
+				$handle = 'elementor-icons';
+				break;
+			}
+		}
+		if ( '' === $handle ) {
+			$handle = 'font-awesome'; // Font Awesome 4 classes such as "fa fa-star".
+		}
+		if ( wp_style_is( $handle, 'registered' ) ) {
+			wp_enqueue_style( $handle );
 		}
 	}
 
@@ -462,9 +557,12 @@ class Renderer {
 		if ( $product->is_type( 'simple' ) ) { $limits = self::quantity_limits( $settings, $product ); $price = Purchase::price( $product, $limits[3] ); }
 		return '<div class="wcpo-summary" aria-label="' . esc_attr__( 'Purchase summary', 'wcpo' ) . '"><p class="wcpo-summary-selection" aria-live="polite">' . esc_html( $product->is_type( 'variable' ) ? __( 'Select the attributes', 'wcpo' ) : $product->get_name() ) . '</p><div class="wcpo-summary-prices"><span>' . esc_html__( 'Unit price', 'wcpo' ) . ' <strong class="wcpo-summary-unit">' . $price['unit_html'] . '</strong></span><span>' . esc_html__( 'Item total', 'wcpo' ) . ' <strong class="wcpo-summary-total" aria-live="polite">' . $price['total_html'] . '</strong></span></div><button type="button" class="wcpo-quote-retry" hidden>' . esc_html__( 'Retry price calculation', 'wcpo' ) . '</button><small>' . esc_html__( 'Shipping and cart discounts are calculated at checkout.', 'wcpo' ) . '</small></div>';
 	}
-	private static function sticky( $settings ) {
+	private static function sticky( $settings, $product ) {
 		if ( 'yes' !== $settings['mobile_sticky'] || ( 'yes' !== $settings['show_cart'] && 'yes' !== $settings['show_quick_buy'] ) ) { return ''; }
-		return '<div class="wcpo-sticky" hidden aria-label="' . esc_attr__( 'Buy product', 'wcpo' ) . '"><div class="wcpo-sticky-info"><span class="wcpo-sticky-selection"></span><strong class="wcpo-sticky-total"></strong></div><button type="button" class="wcpo-sticky-submit">' . esc_html__( 'Buy product', 'wcpo' ) . '</button></div>';
+		// Simple products get their price in the markup, so the page needs no price request on load.
+		$total = '';
+		if ( $product->is_type( 'simple' ) ) { $limits = self::quantity_limits( $settings, $product ); $total = Purchase::price( $product, $limits[3] )['total_html']; }
+		return '<div class="wcpo-sticky" hidden aria-label="' . esc_attr__( 'Buy product', 'wcpo' ) . '"><div class="wcpo-sticky-info"><span class="wcpo-sticky-selection"></span><strong class="wcpo-sticky-total">' . $total . '</strong></div><button type="button" class="wcpo-sticky-submit">' . esc_html__( 'Buy product', 'wcpo' ) . '</button></div>';
 	}
 
 	private static function term_item( $term ) {

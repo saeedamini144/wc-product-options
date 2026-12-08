@@ -333,7 +333,26 @@
 			if (window.IntersectionObserver && actions) { var observer = new window.IntersectionObserver(updateSticky); observer.observe(actions); }
 			updateSticky();
 		}
-		window.addEventListener('focus', function () { quoteCache.clear(); clearAvailability(); refreshAvailability(true); refreshSummary(true); });
+		// Recheck stock and price only after the page was away long enough for them to change.
+		function recheck() { quoteCache.clear(); clearAvailability(); refreshAvailability(true); refreshSummary(true); }
+		var hiddenAt = 0;
+		document.addEventListener('visibilitychange', function () {
+			if (document.hidden) { hiddenAt = Date.now(); return; }
+			if (hiddenAt && Date.now() - hiddenAt > 300000) { recheck(); }
+			hiddenAt = 0;
+		});
+		window.addEventListener('pageshow', function (event) { if (event.persisted) { recheck(); } });
+		// The server rendered the starting state: seed the caches so loading the page sends no request.
+		var initial = null;
+		try { initial = JSON.parse(form.getAttribute('data-wcpo-initial-availability') || 'null'); } catch (error) { initial = null; }
+		if (initial && initial.selected && selects.every(function (select) { return (initial.selected[select.name] || '') === select.value; })) {
+			availability = initial.available; matching = initial.matching;
+			availabilityCache.set(JSON.stringify(chosenAttributes()), { time: Date.now(), available: initial.available, matching: initial.matching });
+		}
+		var stickyTotal = sticky ? sticky.querySelector('.wcpo-sticky-total') : null, initialTotal = total ? total.innerHTML : (stickyTotal ? stickyTotal.innerHTML : '');
+		if (!isVariable && $form && initialTotal && validQuantity()) {
+			quoteCache.set(JSON.stringify(formData(null)), { time: Date.now(), data: { unit_html: unit ? unit.innerHTML : '', total_html: initialTotal } });
+		}
 		refreshAvailability(false); refreshSummary(false);
 	}
 	function initAll(scope, initializeVariation) { (scope || document).querySelectorAll('.wcpo-widget').forEach(function (root) { initWidget(root, initializeVariation); }); }
