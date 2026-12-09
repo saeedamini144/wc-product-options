@@ -328,7 +328,7 @@ wc-product-options/
 | تابع | ورودی و خروجی | عملکرد و اثر |
 |---|---|---|
 | `wcpo_declare_wc_compatibility()` | بدون ورودی؛ بدون مقدار بازگشتی | روی `before_woocommerce_init` با `FeaturesUtil::declare_compatibility()` سازگاری با `custom_order_tables`، `cart_checkout_blocks` و `product_block_editor` را اعلام می‌کند؛ بدون این اعلام، ووکامرس افزونه را ناسازگار نشان می‌دهد |
-| `wcpo_register_assets()` | بدون ورودی؛ بدون مقدار بازگشتی | ثبت استایل و اسکریپت `wcpo-frontend`؛ وابستگی JS به `jquery` و بارگذاری در footer |
+| `wcpo_register_assets()` | بدون ورودی؛ بدون مقدار بازگشتی | ثبت استایل و اسکریپت `wcpo-frontend`؛ وابستگی JS به `jquery` و بارگذاری در footer؛ افزودن دادهٔ `path` به استایل تا وردپرس آن را درون‌خطی چاپ کند |
 | `wcpo_init_elementor()` | بدون ورودی؛ بدون مقدار بازگشتی | اتصال ثبت دسته، ویجت، کنترل محصول و فایل ویرایشگر به هوک‌های المنتور |
 | `wcpo_register_elementor_category($elements_manager)` | مدیر دسته‌های المنتور | ثبت دستهٔ `wcpo-elements` با عنوان «ویژگی‌های محصول» |
 | `wcpo_register_elementor_widget($widgets_manager)` | مدیر ویجت‌های المنتور | اطمینان از وجود `Widget_Base`، بارگذاری فایل ویجت و ثبت نمونهٔ آن |
@@ -344,7 +344,8 @@ wc-product-options/
 
 | متد | ورودی و خروجی | توضیح |
 |---|---|---|
-| `render($product_id = 0, array $settings = array())` | شناسه و تنظیمات؛ رشتهٔ HTML | نقطهٔ ورود؛ یافتن محصول، enqueue فایل‌ها و انتخاب فرم متغیر، ساده یا استاندارد |
+| `render($product_id = 0, array $settings = array())` | شناسه و تنظیمات؛ رشتهٔ HTML | نقطهٔ ورود؛ یافتن محصول، enqueue فایل‌ها و انتخاب فرم متغیر، ساده یا استاندارد؛ خروجی `late_styles()` پیش از HTML ویجت قرار می‌گیرد |
+| `late_styles()` | بدون ورودی؛ `<style>` یا رشتهٔ خالی | اگر ویجت پس از چاپ `<head>` رندر شود و استایل هنوز چاپ نشده باشد (مثلاً در قالب تودرتو)، محتوای `wcpo.css` را یک بار درست پیش از اولین ویجت چاپ و handle را «چاپ‌شده» علامت می‌زند تا footer دوباره آن را چاپ نکند؛ در AJAX و قالب‌های بلوکی (رندر پیش از `wp_head`) کاری نمی‌کند |
 | `native_form($selected_product)` | شیء محصول؛ HTML | فراخوانی `woocommerce_template_single_add_to_cart()`؛ بازیابی زمینهٔ سراسری محصول و نوشته در `finally` |
 | `settings($settings)` | آرایه؛ آرایه | ترکیب تنظیمات ورودی با پیش‌فرض‌ها |
 | `current_product()` | بدون ورودی؛ محصول یا مقدار خالی | یافتن محصول از صفحهٔ محصول، متغیر سراسری یا نوشتهٔ جاری |
@@ -817,7 +818,7 @@ add_filter(
 
 | handle | فایل یا وابستگی |
 |---|---|
-| `wcpo-frontend` برای استایل | `assets/css/wcpo.css` |
+| `wcpo-frontend` برای استایل | `assets/css/wcpo.css`؛ با دادهٔ `path`، وردپرس (`wp_maybe_inline_styles`) آن را به‌جای `<link>` درون‌خطی چاپ می‌کند، تا سقف فیلتر `styles_inline_size_limit` (پیش‌فرض ۴۰ کیلوبایت از وردپرس ۶٫۹ و ۲۰ کیلوبایت پیش از آن، مشترک با استایل‌های دیگر). اگر سقف پر شده باشد، همان `<link>` عادی چاپ می‌شود |
 | `wcpo-frontend` برای اسکریپت | `assets/js/wcpo.js` با وابستگی `jquery` |
 | `wc-add-to-cart` | فایل ووکامرس؛ در رندر فرم enqueue می‌شود و پس از `added_to_cart`، fragments پاسخ خرید را جایگزین می‌کند |
 | `wc-cart-fragments` | enqueue نمی‌شود؛ این اسکریپت برای هر بازدیدکنندهٔ تازه یک درخواست `get_refreshed_fragments` می‌فرستد. اگر مینی‌کارت قالب به آن نیاز دارد، قالب باید خودش آن را بارگذاری کند |
@@ -952,10 +953,12 @@ node --check assets/js/editor.js
 
 - وضعیت غیرفعال، توضیح «ناموجود/ناسازگار» و جمع‌شدن گزینه‌های بیش از حد، در سرور رندر می‌شوند؛ جابه‌جایی چیدمان (CLS) پس از اجرای JavaScript حذف شد.
 - متن قیمت محصول ساده هنگام بارگذاری با «در حال محاسبه…» جایگزین نمی‌شود و خط «در حال بررسی…» در بارگذاری اولیه ظاهر نمی‌شود.
+- فایل `wcpo.css` (حدود ۱۰ کیلوبایت) به‌جای درخواست جداگانه و مسدودکنندهٔ رندر، درون‌خطی در صفحه چاپ می‌شود؛ زمان انتظار برای اتصال و صف درخواست این فایل حذف شد.
+- اگر ویجت پس از `<head>` رندر شود (مثلاً در قالب تودرتو)، استایل درست پیش از ویجت چاپ می‌شود، نه در footer؛ ویجت بی‌استایل نمایش داده نمی‌شود و بعد جابه‌جا نمی‌شود.
 
 #### تغییرات کد برای توسعه‌دهندگان
 
-- جدید: `wcpo_declare_wc_compatibility()`، `Renderer::prime_caches()`، `Renderer::option_state()`، `Renderer::enqueue_icon_style($class)`، `Variation_Availability::rows()` و تابع داخلی `recheck()` در `wcpo.js`.
+- جدید: `wcpo_declare_wc_compatibility()`، `Renderer::prime_caches()`، `Renderer::option_state()`، `Renderer::enqueue_icon_style($class)`، `Renderer::late_styles()`، `Variation_Availability::rows()` و تابع داخلی `recheck()` در `wcpo.js`.
 - حذف‌شده: `Renderer::enqueue_icon_styles()`.
 - امضای تغییریافته: `Renderer::option_button()` پارامتر `$state`، `Renderer::sticky()` پارامتر `$product` و `Variation_Availability::options()` پارامتر اختیاری `$rows` گرفته‌اند. پاسخ endpointها تغییری نکرده است.
 - صفت HTML جدید: `data-wcpo-initial-availability` روی فرم محصول متغیر بالای آستانه.

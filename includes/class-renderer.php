@@ -28,6 +28,7 @@ class Renderer {
 
 		$settings = self::settings( $settings );
 
+		$late_css = self::late_styles();
 		wp_enqueue_style( 'wcpo-frontend' );
 		wp_enqueue_script( 'wcpo-frontend' );
 		// wc-add-to-cart applies the fragments our purchase response returns. wc-cart-fragments
@@ -36,16 +37,33 @@ class Renderer {
 
 		if ( $product->is_type( 'variable' ) ) {
 			wp_enqueue_script( 'wc-add-to-cart-variation' );
-			return self::variable_form( $product, $settings );
+			return $late_css . self::variable_form( $product, $settings );
 		}
 
 		if ( ! $product->is_type( 'simple' ) ) {
-			return self::native_form( $product );
+			return $late_css . self::native_form( $product );
 		}
 		if ( ! $product->is_purchasable() || ! $product->is_in_stock() ) {
-			return '<div class="wcpo-widget">' . wc_get_stock_html( $product ) . '</div>';
+			return $late_css . '<div class="wcpo-widget">' . wc_get_stock_html( $product ) . '</div>';
 		}
-		return self::simple_form( $product, $settings );
+		return $late_css . self::simple_form( $product, $settings );
+	}
+
+	/**
+	 * The stylesheet, printed right before the first widget when the widget renders after
+	 * <head> was sent (for example inside a nested template). Otherwise WordPress would print
+	 * it in the footer and the widget would show unstyled, then jump (layout shift).
+	 */
+	private static function late_styles() {
+		if ( ! did_action( 'wp_head' ) || did_action( 'wp_footer' ) || wp_doing_ajax() || wp_style_is( 'wcpo-frontend', 'done' ) ) {
+			return '';
+		}
+		$css = is_readable( WCPO_PATH . 'assets/css/wcpo.css' ) ? file_get_contents( WCPO_PATH . 'assets/css/wcpo.css' ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		if ( ! $css ) {
+			return '';
+		}
+		wp_styles()->done[] = 'wcpo-frontend'; // Printed here, so the footer does not print it again.
+		return '<style id="wcpo-frontend-css">' . $css . '</style>';
 	}
 
 	private static function native_form( $selected_product ) {

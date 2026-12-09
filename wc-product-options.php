@@ -93,6 +93,9 @@ require_once WCPO_PATH . 'includes/class-product-search.php';
  */
 function wcpo_register_assets() {
 	wp_register_style( 'wcpo-frontend', WCPO_URL . 'assets/css/wcpo.css', array(), WCPO_VERSION );
+	// Lets WordPress print the small stylesheet inline (wp_maybe_inline_styles) instead of a
+	// separate render-blocking request, within the site's styles_inline_size_limit.
+	wp_style_add_data( 'wcpo-frontend', 'path', WCPO_PATH . 'assets/css/wcpo.css' );
 	wp_register_script( 'wcpo-frontend', WCPO_URL . 'assets/js/wcpo.js', array( 'jquery' ), WCPO_VERSION, true );
 	wp_localize_script( 'wcpo-frontend', 'wcpoI18n', wcpo_frontend_strings() );
 }
